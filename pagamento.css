@@ -1,0 +1,217 @@
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: #222;
+}
+
+/* topo */
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.topo h1 {
+  font-size: 1.2em;
+  margin: 0;
+  font-weight: 600;
+}
+
+.voltar {
+  text-decoration: none;
+  font-size: 1.5em;
+  color: #333;
+}
+
+.limpar {
+  color: #00b36b;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* cupom */
+.cupom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fafafa;
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.cupom-icon {
+  font-size: 1.5em;
+}
+
+.cupom-info {
+  flex-grow: 1;
+  margin-left: 10px;
+}
+
+.cupom-info h2 {
+  margin: 0;
+  font-size: 1em;
+  font-weight: 600;
+}
+
+.cupom-info p {
+  margin: 0;
+  font-size: 0.9em;
+  color: #777;
+}
+
+.adicionar {
+  color: #00b36b;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* resumo */
+.resumo {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.resumo h3 {
+  margin-bottom: 10px;
+  font-size: 1.1em;
+}
+
+.resumo ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.resumo li {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  font-size: 0.95em;
+}
+
+.gratis {
+  color: #00b36b;
+  font-weight: 500;
+}
+
+.desconto {
+  color: #e60000;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.1em;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.entrega-gratis {
+  text-align: center;
+  margin-top: 15px;
+  color: #00b36b;
+  font-weight: 500;
+  border-top: 2px solid #00b36b;
+  padding-top: 10px;
+}
+
+/* gorjeta */
+.gorjeta {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.gorjeta h3 {
+  margin: 0 0 5px;
+  font-size: 1em;
+}
+
+.gorjeta p {
+  margin: 0;
+  font-size: 0.9em;
+  color: #777;
+}
+
+/* pagamento */
+.pagamento {
+  padding: 15px;
+}
+
+.pagamento h3 {
+  margin-bottom: 10px;
+  font-size: 1.1em;
+}
+
+.opcao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fafafa;
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.icone {
+  font-size: 1.5em;
+  margin-right: 10px;
+}
+
+.info p {
+  margin: 0;
+  font-size: 1em;
+}
+
+.trocar {
+  color: #00b36b;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* rodapé */
+footer {
+  position: sticky;
+  bottom: 0;
+  background: white;
+  border-top: 1px solid #eee;
+  text-align: center;
+  padding: 10px;
+}
+
+.botao-revisar {
+  width: 90%;
+  background: #a5b35b;
+  border: none;
+  color: white;
+  padding: 15px;
+  border-radius: 10px;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.botao-revisar:hover {
+  background: #8f9d50;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  background: #4CAF50;
+  color: white;
+  text-align: center;
+  font-size: 18px;
+  border-radius: 8px;
+  margin: 10px 0;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: #45a049;
+}

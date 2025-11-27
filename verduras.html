@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verduras</title>
+  <link rel="stylesheet" href="carnes.css">
+</head>
+<body>
+  <header>
+    <h1>VERDURAS E LEGUMES</h1>
+
+    <!-- CARRINHO -->
+<a href="pagamento.html">
+      <div class="carrinho-box">
+      🛒 Carrinho: <span id="qtdCarrinho">0</span> itens — 
+      Total: R$ <span id="totalCarrinho">0,00</span>
+    </div>
+</a>
+  </header>
+
+  <main>
+    <section class="produto-principal">
+      <img src="cebola.jpg">
+      <div class="info">
+        <h2>Cebola </h2>
+        <p class="preco">R$ 1,98Uni</p>
+        <button class="add-carrinho" data-preco="1,98">Adicionar ao carrinho</button>
+      </div>
+    </section>
+
+    <section class="destaques">
+      <h2>Destaques</h2>
+      <div class="produtos">
+
+        <div class="card">
+          <span class="tag">Mais pedido</span>
+          <img src="cebola roxa.jpg">
+          <h3>Cebola roxa</h3>
+          <p>R$ 4,99Uni</p>
+          <button class="add-carrinho" data-preco="4,99">Adicionar ao carrinho</button>
+        </div>
+
+        <div class="card">
+          <img src="Tomate-Italiano.png">
+          <h3>Tomate</h3>
+          <p>R$ 3,23Uni</p>
+          <button class="add-carrinho" data-preco="3,23">Adicionar ao carrinho</button>
+        </div>
+
+                <div class="card">
+          <img src="pimentão_270503105.jpg">
+          <h3>Pimentão</h3>
+          <p>R$ 6,90Uni</p>
+          <button class="add-carrinho" data-preco="6,90">Adicionar ao carrinho</button>
+        </div>
+
+        <div class="card">
+          <img src="alho.jpg">
+          <h3> Alho</h3>
+          <p>R$ 4,90Uni</p>
+          <button class="add-carrinho" data-preco="4,90">Adicionar ao carrinho</button>
+        </div>
+
+
+       <div class="card">
+          <img src="cenoura_b64047d1-0a34-420d-8fc7-40278c89b558.png">
+          <h3>Cenoura</h3>
+          <p>R$ 2,90Uni</p>
+          <button class="add-carrinho" data-preco="2,90">Adicionar ao carrinho</button>
+        </div>
+        
+             <div class="card">
+          <img src="Repolho.jpg">
+          <h3>Cenoura</h3>
+          <p>R$ 2,99Uni</p>
+          <button class="add-carrinho" data-preco="2,99">Adicionar ao carrinho</button>
+        </div>
+    
+    
+             <div class="card">
+          <img src="batata.jpg">
+          <h3>Batata Inglesa</h3>
+          <p>R$ 3,99Uni</p>
+          <button class="add-carrinho" data-preco="3,99">Adicionar ao carrinho</button>
+        </div>
+    
+    
+      </div>
+    </section>
+  </main>
+
+<script>
+  let qtd = 0;
+  let total = 0;
+
+  const qtdCarrinho = document.getElementById("qtdCarrinho");
+  const totalCarrinho = document.getElementById("totalCarrinho");
+
+  const botoes = document.querySelectorAll(".add-carrinho");
+
+  botoes.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const preco = parseFloat(btn.getAttribute("data-preco"));
+      
+      qtd++;
+      total += preco;
+
+      qtdCarrinho.textContent = qtd;
+      totalCarrinho.textContent = total.toFixed(2).replace(".", ",");
+
+      // Salvar valor no localStorage para a página de pagamento
+      localStorage.setItem("subtotal", total.toFixed(2));
+    });
+  });
+
+  // Quando clicar no carrinho → ir para pagamento com total salvo
+  document.querySelector(".carrinho-box").addEventListener("click", () => {
+    window.location.href = "pagamento.html";
+  });
+</script>
+</body>
+</html>

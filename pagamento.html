@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pagamento</title>
+  <link rel="stylesheet" href="pagamento.css">
+</head>
+<body>
+  <header class="topo">
+    <a href="#" class="voltar">←</a>
+    <h1>PAGAMENTO</h1>
+    <a href="#" class="limpar">Limpar</a>
+  </header>
+
+  <main class="conteudo">
+    <section class="resumo">
+      <h3>Resumo de valores</h3>
+      <ul>
+        <li><span>Subtotal</span><span id="subtotal">R$ 0,00</span></li>
+        <li><span>Taxa de entrega</span><span class="gratis">Grátis</span></li>
+        <li><span>Taxa de serviço <span class="info">?</span></span><span id="taxaServico">R$ 0,00</span></li>
+      </ul>
+
+      <div class="total">
+        <span>Total</span>
+        <strong id="total">R$ 0,00</strong>
+      </div>
+
+      <div class="entrega-gratis">
+        ✅ Você ganhou <span>entrega grátis!</span>
+      </div>
+    </section>
+
+    <section class="pagamento">
+      <a href="pix.html"_blank" class="btn">Pix ❖</a>
+
+      <button id="btnEntrega" class="btn">Pague na entrega 📋</button>
+
+      <div id="trocoBox" style="display:none; margin-top:15px;">
+        <label for="trocoValor">TROCO para quanto?</label>
+
+        <div style="display:flex; gap:8px; margin-top:5px;">
+          <input type="number" id="trocoValor" placeholder="ex: 200.00" 
+            style="flex:1; padding:10px; font-size:16px;">
+
+          <button id="btnConfirmar" 
+            style="padding:10px 15px; background:green; color:white; border:none; border-radius:6px; font-size:14px; cursor:pointer;">
+            Confirmar
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<script>
+  let subtotal = parseFloat(localStorage.getItem("subtotal")) || 0;
+  let taxaServico = 2.40;
+  let entrega = 0;
+
+  let total = subtotal + taxaServico + entrega;
+
+  document.querySelector("#subtotal").textContent = subtotal.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  document.querySelector("#taxaServico").textContent = taxaServico.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  document.querySelector("#total").textContent = total.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+  localStorage.setItem("subtotal", subtotal);
+
+  document.getElementById("btnEntrega").addEventListener("click", () => {
+    document.getElementById("trocoBox").style.display = "block";
+  });
+  // Exemplo: quando finalizar pagamento
+const valorTotal = document.getElementById("valorTotal").innerText; // pegue o valor da sua página
+localStorage.setItem("valorPagamento", valorTotal);
+window.location.href = "pix.html";
+</script>
+
+</body>
+</html>

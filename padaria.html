@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Padaria</title>
+  <link rel="stylesheet" href="padaria.css">
+</head>
+<body>
+  <header>
+    <h1>Padaria</h1>
+  </header>
+  
+  <!-- CARRINHO -->
+<a href="pagamento.html">
+  <div class="carrinho-box">
+    🛒 Carrinho: <span id="qtdCarrinho">0</span> itens — 
+    Total: R$ <span id="totalCarrinho">0,00</span>
+  </div>
+</a>
+
+  <section class="menu">
+    <div class="item">
+      <img src="pão francês com 10und.jpg">
+      <span class="tag">Mais pedido</span>
+      <p class="preco">R$ 8,00</p>
+      <button>Pão Francês c/ 10 und</button>
+    </div>
+
+    <div class="item">
+      <img src="bolo de goiabada.jpg"Bolo de Rolo Goiaba">
+      <p class="preco">R$ 10,90</p>
+      <button>Bolo de Rolo/ Bolo de Goiaba</button>
+    </div>
+
+    <div class="item">
+      <img src="coxinha .jpg"Coxinha Pequena">
+      <p class="preco">R$ 16,00</p>
+      <button>Coxinha de Frango Pequena</button>
+    </div>
+
+    <div class="item">
+      <img src="pão Recife.jpg"Pão Recife">
+      <p class="preco">R$ 7,25</p>
+      <button>Pão Recife</button>
+    </div>
+
+    <div class="item">
+      <img src="coxinha copo.jpg">
+      <p class="preco">R$ 26,60</p>
+      <button>Super Copão de Coxinha</button>
+    </div>
+
+    <div class="item">
+      <img src="pão francês com 4und.jpg"Pão Francês 4 und">
+      <p class="preco">R$ 3,90</p>
+      <button>Pão Francês c/ 4 und</button>
+    </div>
+  </section>
+
+  <section class="combo">
+    <div class="combo-item">
+      <img src="hambúrguer.jpg"Hamburguer Tradicional">
+      <div class="info">
+        <button>Hamburguer Tradicional + Batata Frita</button>
+        <p>Pão com gergelim, carne bovina de 52g, queijo mussarela, alface, tomate e molho.</p>
+        <span class="preco">R$ 23,50</span>
+      </div>
+    </div>
+
+    <div class="combo-item">
+      <img src="lasanha.jpg"Lasanha + Salada + Batata Frita">
+      <div class="info">
+        <button>Lasanha + Salada + Batata Frita</button>
+        <p>Lasanha saborosa, salada fresquinha e batata frita crocante. Uma refeição deliciosa!</p>
+        <span class="preco">R$ 35,00</span>
+      </div>
+    </div>
+  </section>
+
+<script>
+let qtd = parseInt(localStorage.getItem("carrinhoQtd")) || 0;
+let total = parseFloat(localStorage.getItem("carrinhoTotal")) || 0;
+
+document.getElementById("qtdCarrinho").textContent = qtd;
+document.getElementById("totalCarrinho").textContent = total.toFixed(2).replace(".", ",");
+
+const botoes = document.querySelectorAll("button");
+
+botoes.forEach(btn => {
+  btn.addEventListener("click", () => {
+    const preco = btn.closest("div").querySelector(".preco").textContent;
+    const valor = parseFloat(preco.replace("R$", "").replace(".", "").replace(",", "."));
+
+    qtd++;
+    total += valor;
+
+    // Atualiza carrinho na tela
+    document.getElementById("qtdCarrinho").textContent = qtd;
+    document.getElementById("totalCarrinho").textContent = total.toFixed(2).replace(".", ",");
+
+    // ✅ Salva valores no navegador
+    localStorage.setItem("carrinhoQtd", qtd);
+    localStorage.setItem("carrinhoTotal", total);
+
+    // ✅ Também salva o subtotal, que será usado na página de pagamento
+    localStorage.setItem("subtotal", total);
+  });
+});
+</script>
+
+</body>
+</html>

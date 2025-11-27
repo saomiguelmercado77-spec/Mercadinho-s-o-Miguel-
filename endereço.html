@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Endereço de Entrega</title>
+    <link rel="stylesheet" href="endereço.css">
+</head>
+<body>
+
+<header>
+    <h2>Endereço de Entrega</h2>
+</header>
+
+<form class="form-endereco" onsubmit="salvarEndereco(event)">
+    <label>CEP</label>
+    <input id="cep" type="text" placeholder="00000-000">
+
+    <label>Nome da Rua</label>
+    <input id="rua" type="text" placeholder="Ex: Rua das Flores">
+
+    <label>Bairro</label>
+    <input id="bairro" type="text" placeholder="Ex: Centro">
+
+    <label>Ponto de Referência</label>
+    <input id="referencia" type="text" placeholder="Ex: Próximo à praça">
+
+    <button class="btn-confirmar">Confirmar</button>
+</form>
+
+<script>
+function salvarEndereco(e){
+    e.preventDefault(); // impede o formulário de recarregar a página
+
+    const endereco = {
+        cep: document.getElementById("cep").value,
+        rua: document.getElementById("rua").value,
+        bairro: document.getElementById("bairro").value,
+        referencia: document.getElementById("referencia").value
+    };
+
+    localStorage.setItem("enderecoCliente", JSON.stringify(endereco));
+
+    // redireciona para a página inicial (index)
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

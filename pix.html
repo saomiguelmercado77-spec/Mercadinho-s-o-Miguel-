@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pagamento - Pix</title>
+  <style>
+    :root{
+      --accent:#e20b3c;
+      --muted:#9aa0a6;
+      --bg:#fff;
+      --card:#f8f8f9;
+      --border:#e6e6e8;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      color:#222;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* Header */
+    header.topo{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:18px 20px;
+      border-bottom:1px solid var(--border);
+      position:sticky;
+      top:0;
+      background:var(--bg);
+      z-index:5;
+    }
+    .voltar{
+      text-decoration:none;
+      color:var(--accent);
+      font-size:20px;
+      line-height:1;
+    }
+    header.topo h1{
+      margin:0;
+      font-size:16px;
+      letter-spacing:0.6px;
+    }
+
+    /* main */
+    main{
+      padding:28px 20px 120px;
+      max-width:520px;
+      margin:0 auto;
+    }
+
+    .illustration{
+      width:220px;
+      height:220px;
+      border-radius:50%;
+      background:linear-gradient(180deg,#ffecec,#fff0f3);
+      margin:6px auto 22px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#b34b6b;
+      font-weight:700;
+      font-size:36px;
+    }
+
+    h2.title{
+      text-align:center;
+      margin:8px 0 6px;
+      font-size:18px;
+      color:#6b6b6b;
+      font-weight:600;
+    }
+    p.lead{
+      text-align:center;
+      color:var(--muted);
+      margin:0 12px 18px;
+      font-size:14px;
+      line-height:1.45;
+    }
+
+    /* chave box */
+    .key-box{
+      margin:18px 10px;
+      border-radius:12px;
+      border:2px dashed #eee;
+      padding:14px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      background:#fff;
+      box-shadow:0 2px 6px rgba(0,0,0,0.02);
+      word-break:break-all;
+    }
+    .pix-key{
+      font-weight:600;
+      font-size:15px;
+      color:#111;
+      flex:1;
+      padding-right:10px;
+    }
+    .copy-action{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      cursor:pointer;
+      user-select:none;
+    }
+    .copy-btn{
+      background:transparent;
+      border:none;
+      padding:8px;
+      border-radius:8px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .copy-btn svg{width:20px;height:20px;opacity:0.9}
+
+    .copied-note{
+      font-size:12px;
+      color:green;
+      margin-left:8px;
+    }
+
+    /* timer */
+    .timer-wrap{
+      margin:18px 10px;
+    }
+    .timer-label{
+      color:var(--muted);
+      font-size:14px;
+      margin-bottom:8px;
+    }
+    .timer{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+    .time{
+      font-size:28px;
+      font-weight:700;
+    }
+    .progress{
+      flex:1;
+      height:8px;
+      background:var(--card);
+      border-radius:10px;
+      overflow:hidden;
+      box-shadow:inset 0 -1px 0 rgba(0,0,0,0.03);
+    }
+    .progress > i{
+      display:block;
+      height:100%;
+      width:100%;
+      background:linear-gradient(90deg,var(--accent),#f05a6f);
+      transition:width 1s linear;
+    }
+
+    /* big CTA */
+    .cta{
+      position:fixed;
+      left:50%;
+      transform:translateX(-50%);
+      bottom:18px;
+      width:calc(100% - 40px);
+      max-width:520px;
+      padding:10px;
+      pointer-events:none;
+    }
+    .cta button{
+      width:100%;
+      background:var(--accent);
+      color:#fff;
+      border:0;
+      padding:16px;
+      border-radius:12px;
+      font-weight:700;
+      font-size:16px;
+      box-shadow:0 6px 18px rgba(226,11,60,0.18);
+      cursor:pointer;
+      pointer-events:auto;
+    }
+
+    /* small card under CTA (mimic the part at bottom of screenshot) */
+    .bottom-card{
+      margin-top:26px;
+      background:#fff;
+      border-radius:12px;
+      padding:12px 14px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.05);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      font-size:14px;
+      color:var(--muted);
+    }
+
+    /* responsive */
+    @media (max-width:420px){
+      .illustration{width:180px;height:180px}
+    }
+  </style>
+</head>
+<body>
+  <header class="topo">
+    <a class="voltar" href="#" onclick="history.back();return false;">←</a>
+    <h1>PAGAMENTO</h1>
+  </header>
+
+  <main>
+    <div class="illustration" aria-hidden="true">PIX</div>
+
+    <h2 class="title">Pedido aguardando pagamento</h2>
+    <p class="lead">Copie o código abaixo e utilize o Pix "Copia e Cola" no aplicativo que você vai fazer o pagamento:</p>
+
+    <div class="key-box" role="group" aria-label="Chave Pix">
+      <div class="pix-key" id="pixKey">19cb4878-74b3-4874-b515-3dec57077010</div>
+      <div class="copy-action">
+        <button class="copy-btn" id="copyBtn" title="Copiar chave PIX">
+          <!-- simple copy icon -->
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M16 21H6a2 2 0 0 1-2-2V8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="8" y="3" width="13" height="13" rx="2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <span id="copiedNote" class="copied-note" style="display:none">Copiado!</span>
+      </div>
+    </div>
+
+    <div class="timer-wrap" aria-live="polite">
+      <div class="timer-label">O tempo para você pagar acaba em:</div>
+      <div class="timer">
+        <div class="time" id="timeDisplay">10:00</div>
+        <div class="progress" aria-hidden="true">
+          <i id="progressBar" style="width:100%"></i>
+        </div>
+      </div>
+    </div>
+
+    <div style="height:14px"></div>
+
+    
+  </main>
+
+  <div class="cta">
+    <button id="copyBig">Copiar código</button>
+  </div>
+
+  <script>
+    // --- Config ---
+    const PIX_KEY = "19cb4878-74b3-4874-b515-3dec57077010";
+    // total seconds for the countdown (default 10 minutes)
+    const TOTAL_SECONDS = 10 * 60;
+
+    // elements
+    const pixEl = document.getElementById('pixKey');
+    const copyBtn = document.getElementById('copyBtn');
+    const copyBig = document.getElementById('copyBig');
+    const copiedNote = document.getElementById('copiedNote');
+    const timeDisplay = document.getElementById('timeDisplay');
+    const progressBar = document.getElementById('progressBar');
+
+    // set key in case you change the constant
+    pixEl.textContent = PIX_KEY;
+
+    // copy function
+    async function copyToClipboard() {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(PIX_KEY);
+        } else {
+          // fallback
+          const ta = document.createElement('textarea');
+          ta.value = PIX_KEY;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        showCopied();
+      } catch (err) {
+        alert('Não foi possível copiar automaticamente. Selecione e copie manualmente: ' + PIX_KEY);
+      }
+    }
+
+    function showCopied(){
+      copiedNote.style.display = 'inline';
+      setTimeout(()=> copiedNote.style.display = 'none', 2000);
+    }
+
+    copyBtn.addEventListener('click', copyToClipboard);
+    copyBig.addEventListener('click', copyToClipboard);
+
+    // Countdown logic
+    let remaining = TOTAL_SECONDS;
+    function formatTime(s){
+      const mm = Math.floor(s/60).toString().padStart(2,'0');
+      const ss = (s % 60).toString().padStart(2,'0');
+      return mm + ":" + ss;
+    }
+
+    function updateUI(){
+      // update time text
+      timeDisplay.textContent = formatTime(remaining);
+      // update progress
+      const pct = Math.max(0, remaining / TOTAL_SECONDS) * 100;
+      progressBar.style.width = pct + '%';
+      // when expired
+      if (remaining <= 0){
+        clearInterval(timerInterval);
+        timeDisplay.textContent = "00:00";
+        copyBig.disabled = true;
+        copyBtn.disabled = true;
+        copyBig.textContent = "Código expirado";
+        copyBig.style.background = "#999";
+      }
+    }
+
+    updateUI();
+    const timerInterval = setInterval(()=>{
+      remaining--;
+      updateUI();
+    }, 1000);
+
+    // Accessibility: allow clicking the key to select it
+    pixEl.addEventListener('click', ()=>{
+      // select text for manual copy
+      const range = document.createRange();
+      range.selectNodeContents(pixEl);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    });
+  </script
+</body>
+</html>

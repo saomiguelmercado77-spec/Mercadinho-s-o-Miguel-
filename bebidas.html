@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bebidas</title>
+<link rel="stylesheet" href="bebidas.css">
+</head>
+<body>
+
+<header>
+  <h2>Bebidas</h2>
+</header>
+
+<!-- CARRINHO -->
+<a href="pagamento.html" class="carrinho-link">
+  <div class="carrinho-box">
+    🛒 Carrinho: <span id="qtdCarrinho">0</span> itens —
+    Total: R$ <span id="totalCarrinho">0,00</span>
+  </div>
+</a>
+
+<!-- CATEGORIAS -->
+<div class="categorias">
+  <a href="cervejas.html" class="categoria">
+    <div><img src="cerveja-desenho.png" alt="Cervejas"></div>
+    <span>Cervejas</span>
+  </a>
+
+  <a href="vinhos.html" class="categoria">
+    <div><img src="vinho-desenho.png" alt="Vinhos"></div>
+    <span>Vinhos</span>
+  
+
+  <a href="nao-alcoolicas.html" class="categoria">
+    <div><img src="não alcoólicas-desenho.png" alt="Não Alcoólicas"></div>
+    <span>Não Alcoólicas</span>
+  </a>
+
+  <a href="Destilados.html" class="categoria">
+    <div><img src="destilados.desenho.png" alt="Destilados"></div>
+    <span>Destilados</span>
+  </a>
+</div>
+
+<!-- LISTA DE PRODUTOS -->
+<div class="lista">
+  <h2>Mais pedidos</h2>
+
+  <div class="produto">
+    <img src="vinho1.jpg" alt="Vinho Malbec negrotinto">
+    <div class="info">
+      <h3>Vinho Malbec Negrotinto</h3>
+      <div class="preco">R$129,90</div>
+      <button class="add-carrinho" data-preco="129.90">Adicionar ao carrinho</button>
+    </div>
+  </div>
+
+  <div class="produto">
+    <img src="vinho2.jpg" alt="Vinho Casillero del Diablo">
+    <div class="info">
+      <h3>Vinho Casillero del Diablo</h3>
+      <div class="preco">R$200,00</div>
+      <button class="add-carrinho" data-preco="200.00">Adicionar ao carrinho</button>
+    </div>
+  </div>
+
+  <div class="produto">
+    <img src="vinho3.jpg" alt="Vinho Salton 560ml">
+    <div class="info">
+      <h3>Vinho Salton 560ml</h3>
+      <div class="preco">R$159,90</div>
+      <button class="add-carrinho" data-preco="159.90">Adicionar ao carrinho</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let qtd = 0;
+  let total = 0;
+
+  const qtdCarrinho = document.getElementById("qtdCarrinho");
+  const totalCarrinho = document.getElementById("totalCarrinho");
+
+  const botoes = document.querySelectorAll(".add-carrinho");
+
+  botoes.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const preco = parseFloat(btn.getAttribute("data-preco"));
+      
+      qtd++;
+      total += preco;
+
+      qtdCarrinho.textContent = qtd;
+      totalCarrinho.textContent = total.toFixed(2).replace(".", ",");
+
+      // Salvar valor no localStorage para a página de pagamento
+      localStorage.setItem("subtotal", total.toFixed(2));
+    });
+  });
+
+  // Redirecionar para o pagamento
+  document.querySelector(".carrinho-box").addEventListener("click", () => {
+    window.location.href = "pagamento.html";
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <a href="endereço.html" class="endereco-link">
+            <h2 id="enderecoTopo">R. H. 42 ></h2>
+        </a>
+        
+        <div id="enderecoExibido"></div>
+        
+        <div class="cart notifications">
+            <span>🛒</span>
+        </div>
+    </header>
+    
+    <div class="categories">
+      <a href="docesebolos.html">
+        <div class="category">
+            <p>Doces e Bolos</p>
+            <img src="doces.jpg" alt="Doces e Bolos">
+        </div>
+      </a>
+
+      <a href="padaria.html">
+        <div class="category">
+            <p>Padaria</p>
+            <img src="padaria.jpg" alt="Padaria">
+        </div>
+      </a>
+
+      <a href="bebidas.html">
+        <div class="category">
+            <p>Bebidas</p>
+            <img src="bebidas.jpg" alt="Bebidas">
+        </div>
+      </a>
+
+      <a href="frutas.html">
+        <div class="category">
+            <p>Frutas</p>
+            <img src="frutas.jpg" alt="Frutas">
+        </div>
+      </a>
+
+      <a href="verduras.html">
+        <div class="category">
+            <p>Verduras e Legumes</p>
+            <img src="verduras e legumes.jpg" alt="Verduras e Legumes">
+        </div>
+      </a>
+
+      <a href="carnes.html">
+        <div class="category">
+            <p>Carnes e Frios</p>
+            <img src="carnes.jpg" alt="Carnes e Frios">
+        </div>
+      </a>
+
+     
+      <a href="ofertas.html">
+        <div class="category">
+            <p>Ofertas Diárias</p>
+            <img src="ofertas diárias.jpg" alt="Ofertas Diárias">
+        </div>
+      </a>
+    </div>
+    
+    <div class="banner">
+      <a href="promocao-peixe.html" 
+          <img class="banner-img" src="foto do peixe.jpg" alt="Promoção Peixe">
+      </a>
+      <h2>Aproveite agora essa novidade!</h2>
+      <p>Top Frios com DESCONTO!<br>Com frete grátis!</p>
+    </div>
+
+<script>
+const dados = JSON.parse(localStorage.getItem("enderecoCliente"));
+
+if (dados) {
+    document.getElementById("enderecoExibido").innerHTML = `
+        <p><strong>Endereço de entrega:</strong></p>
+        <p>${dados.rua}, ${dados.bairro}</p>
+        <p>CEP: ${dados.cep}</p>
+        <p>Referência: ${dados.referencia}</p>
+    `;
+
+    // altera o texto do topo
+    document.getElementById("enderecoTopo").textContent = `${dados.rua} >`;
+}
+</script>
+</body>
+</html>
